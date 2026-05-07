@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏸 Badminton Racquets Shop - Full Setup</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 40px;
+            color: white;
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .content {
+            display: grid;
+            grid-template-columns: 3fr 1fr;
+            gap: 30px;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 25px;
+        }
+
+        .product {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .product:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+
+        .product img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .name {
+            font-weight: 600;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .price {
+            font-size: 1.4rem;
+            color: #e74c3c;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #27ae60, #2ecc71);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            width: 100%;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(39, 174, 96, 0.3);
+        }
+
+        .btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(39, 174, 96, 0.4);
+        }
+
+        .btn:disabled {
+            background: #bdc3c7;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .cart {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            backdrop-filter: blur(10px);
+        }
+
+        .cart h2 {
+            margin-bottom: 20px;
+            color: #2c3e50;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        #badge {
+            background: linear-gradient(45deg, #e74c3c, #c0392b);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            box-shadow: 0 4px 12px rgba(231, 76, 60, 0.4);
+        }
+
+        .cart-item {
+            padding: 18px 0;
+            border-bottom: 1px solid #ecf0f1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.95rem;
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        .qty {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #f8f9fa;
+            padding: 6px 12px;
+            border-radius: 20px;
+        }
+
+        .qty-btn {
+            background: linear-gradient(45deg, #3498db, #2980b9);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s;
+        }
+
+        .qty-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .remove {
+            background: linear-gradient(45deg, #e74c3c, #c0392b);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 32px;
+            height: 32px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: transform 0.2s;
+        }
+
+        .remove:hover {
+            transform: scale(1.1);
+        }
+
+        #total {
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-align: center;
+            margin: 25px 0;
+            color: #27ae60;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin: 8px 0;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        button:nth-child(1) {
+            background: linear-gradient(45deg, #95a5a6, #7f8c8d);
+            color: white;
+        }
+
+        button:nth-child(2) {
+            background: linear-gradient(45deg, #3498db, #2980b9);
+            color: white;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+        }
+
+        @media (max-width: 768px) {
+            .content {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏸 Badminton Racquets Shop</h1>
+        <div class="content">
+            <div id="products" class="products"></div>
+            <div class="cart">
+                <h2>🛒 Shopping Cart <span id="badge">0</span></h2>
+                <div id="cart-items"></div>
+                <div id="total">$0.00</div>
+                <button onclick="clearCart()">Clear Cart</button>
+                <button onclick="checkout()">Proceed to Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const products = [
+            {id:1,
+                name:"Yonex Astrox 99 Pro",
+                price:249.99,
+                img:"https://www.image2url.com/r2/default/images/1778165007599-ff2ecb79-282d-4768-97f5-4d5766bf7c3e.jpg"},
+            {id:2,
+                name:"Victor Thruster K Falcon",
+                price:189.99,
+                img:"https://www.image2url.com/r2/default/images/1778162666899-68dffa03-4ca0-419c-81b2-a51c7d2f745e.jpg"},
+            {id:3,
+                name:"Li-Ning Aeronaut 9000",
+                price:299.99,
+                img:"https://www.image2url.com/r2/default/images/1778163682683-6e836237-c26c-4368-a3f4-e151b1491230.jpg"},
+            {id:4,
+                name:"Apacs Z-Ziggler Pro",
+                price:129.99,
+                img:"https://www.image2url.com/r2/default/images/1778163473178-92bd2d79-ab69-40c6-9cd5-c03d93b6b0d5.jpg"}
+        ];
+
+        let cart = {};
+
+        function renderProducts() {
+            document.getElementById('products').innerHTML = products.map(p => 
+                `<div class="product">
+                    <img src="${p.img}" alt="${p.name}">
+                    <div class="name">${p.name}</div>
+                    <div class="price">$${p.price.toFixed(2)}</div>
+                    <button class="btn" ${cart[p.id] ? 'disabled' : ''} onclick="addToCart(${p.id})">
+                        ${cart[p.id] ? '✅ In Cart' : 'Add to Cart'}
+                    </button>
+                </div>`
+            ).join('');
+        }
+
+        function addToCart(id) {
+            if (!cart[id]) {
+                cart[id] = {qty: 0, price: products.find(p => p.id === id).price};
+            }
+            cart[id].qty++;
+            updateUI();
+        }
+
+        function changeQty(id, delta) {
+            if (!cart[id]) return;
+            cart[id].qty += delta;
+            if (cart[id].qty <= 0) delete cart[id];
+            updateUI();
+        }
+
+        function updateUI() {
+            renderProducts();
+            renderCart();
+        }
+
+        function renderCart() {
+            const items = Object.entries(cart).filter(([k,v]) => v.qty > 0);
+            const totalItems = items.reduce((s, [k,v]) => s + v.qty, 0);
+            const totalPrice = items.reduce((s, [k,v]) => s + v.qty * v.price, 0);
+            
+            document.getElementById('badge').textContent = totalItems;
+            document.getElementById('total').textContent = '$' + totalPrice.toFixed(2);
+            
+            document.getElementById('cart-items').innerHTML = items.length ? 
+                items.map(([id, item]) => 
+                    `<div class="cart-item">
+                        <span>${products.find(p=>p.id==id).name}</span>
+                        <div class="qty">
+                            <button class="qty-btn" onclick="changeQty(${id},-1)">-</button>
+                            ${item.qty}
+                            <button class="qty-btn" onclick="changeQty(${id},1)">+</button>
+                        </div>
+                        <span>$${ (item.qty * item.price).toFixed(2) }</span>
+                        <button class="remove" onclick="removeItem(${id})">×</button>
+                    </div>`
+                ).join('') : 
+                '<div style="text-align:center;color:#666;padding:40px;font-style:italic">🛒 Your cart is empty</div>';
+        }
+
+        function removeItem(id) {
+            delete cart[id];
+            updateUI();
+        }
+
+        function clearCart() {
+            cart = {};
+            updateUI();
+        }
+
+        function checkout() {
+            const total = Object.values(cart).reduce((s,i) => s + i.qty * i.price, 0);
+            if (total > 0) {
+                alert(`✅ Thank you for your order!\n\nTotal: $${total.toFixed(2)}\n\nOrder confirmed! 🎉`);
+                clearCart();
+            } else {
+                alert('Please add items to cart first! 🛒');
+            }
+        }
+
+        // Initialize app
+        updateUI();
+    </script>
+</body>
+</html>
